@@ -1,0 +1,3 @@
+The Ensemble Authoring tool is a macOS and Windows desktop application that allows you to view and edit social domains, and interact with them through a console equipped with ensemble.js library functions. 
+
+It currently supports volition rule, trigger rule, and schema editing and running, but does not yet support action, history, or character editing. You need to edit the raw JSON files for that. 
