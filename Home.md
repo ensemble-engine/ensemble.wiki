@@ -1,9 +1,12 @@
-Welcome to the Ensemble wiki! 
+✨Welcome to the Ensemble wiki! ✨
 
-Ensemble is a rules-based social AI or social simulation engine that accepts an author-defined social world (in JSON) and calculates character desires, actions, and effects for you based on that definition. 
+Ensemble is a rules-based social simulation engine that accepts an author-defined social world (in JSON) and calculates character desires, actions, and effects for you based on that definition. 
 
 It's a Javascript library and little language that you call within the main code of a game or simulation. There's also a [GUI authoring tool](./Authoring-Tool) to help you write your social domain.
 
-Here's a [slidedeck explanation of Ensemble and how to use it](https://docs.google.com/presentation/d/1XjE2jpijpwhepDN3YTh9IrMLCBdkZo09MnPewze3a8I/edit?usp=sharing). 
+**Learning Materials**
+* [Ensemble Tutorial Slideshow](https://docs.google.com/presentation/d/1XjE2jpijpwhepDN3YTh9IrMLCBdkZo09MnPewze3a8I/edit?usp=sharing)
+* [Ensemble Objects Quick Reference Table](https://docs.google.com/spreadsheets/d/e/2PACX-1vTaZecFZozgvQUYiIPN2I3CwZO9aFddr4AN4Pwt0s7Z0R2W8kJ-tlJ-ipxEQYDXVUMjgaciByliqBv6/pubhtml)
 
-_This wiki is still under construction._
+
+_This wiki is still under construction. Stay tuned for more!_
