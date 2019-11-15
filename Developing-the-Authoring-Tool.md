@@ -1,4 +1,4 @@
-_Information for people interested in developing the Ensemble Authoring Tool, the desktop app used for prototyping and developing new Ensemble domains._
+**_Information for people interested in developing the Ensemble Authoring Tool, the desktop app used for prototyping and developing new Ensemble domains._**
 
 The Ensemble Authoring Tool source is Javascript that is compiled to native macOS and Windows code (and packaged with Node.js and Google’s Chromium browser engine) via [NW.js](http://docs.nwjs.io/en/latest/For%20Users/Getting%20Started/) to form native desktop apps that can, for example, read and edit files on a user's filesystem—this is the main reason the Ensemble Tool isn't just a web app. We use [Grunt](https://gruntjs.com/getting-started), a Javascript task runner, to automate the build process.
 
