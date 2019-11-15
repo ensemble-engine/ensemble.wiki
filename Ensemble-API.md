@@ -1,4 +1,4 @@
-Here's a quick list of the important functions available from the ensemble.js library: 
+**_A reference list of the important public functions available from the `ensemble.js` library_**
 
 - **calculateVolitions** - see what volitions a character has
 - **getActions** - see what actions a character wants to do
