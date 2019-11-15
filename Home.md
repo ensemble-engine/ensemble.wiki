@@ -7,7 +7,7 @@ It's a Javascript library and little language that you call within the main code
 ### Learning Materials
 * Ensemble Tutorial Slideshow - [Slides](https://docs.google.com/presentation/d/1IkDqIzCpwrlzOgv6fo2WG6mZLnRbCvTnALuD-Tdk2FU/edit?usp=sharing) | [View as slideshow](https://docs.google.com/presentation/d/e/2PACX-1vTursiarbO7Y4BsfeYEOxhSqIrOUxigg_VoU4T10QmGbhjfzqhcnnSiOtCT1Yv-rHetO7qa42pP0T_J/pub?start=false&loop=false&delayms=3000&slide=id.g2b4fe5d936_0_1186)
 * [Ensemble Objects Quick Reference Table](https://docs.google.com/spreadsheets/d/e/2PACX-1vTaZecFZozgvQUYiIPN2I3CwZO9aFddr4AN4Pwt0s7Z0R2W8kJ-tlJ-ipxEQYDXVUMjgaciByliqBv6/pubhtml)
-* _Your tutorial, blog post, zine, comic, etc_
+* _Your tutorial, blog post, zine, comic, etc, aimed at learning Ensemble_
 
 ### Example Domains
 * Lovers and Rivals
