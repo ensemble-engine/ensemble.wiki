@@ -1,4 +1,4 @@
-_Information for people interested in developing Ensemble "core", the standalone ensemble.js library that is included in any Ensemble project._ 
+**_Information for people interested in developing Ensemble "core", the standalone ensemble.js library that is included in any Ensemble project._**
 
 The standalone version of `ensemble.js` (which can be found on the [Releases](https://github.com/ensemble-engine/ensemble/releases) page) is compiled by merging all of the Javascript files listed in [`ensemble-config.js`](https://github.com/ensemble-engine/ensemble/blob/master/ensemble-config.js). 
 
