@@ -2,7 +2,7 @@
 
 Ensemble is a rules-based social simulation engine that accepts an author-defined social world (in JSON) and calculates character desires, actions, and effects for you based on that definition. 
 
-It's a Javascript library and little language that you call within the main code of a game or simulation. There's also a GUI [authoring tool](./Authoring-Tool) to help you write your social domain.
+It's a Javascript library and little language that you call within the main code of a game or simulation. There's also a GUI [authoring tool](./About-the-Authoring-Tool) to help you write your social domain.
 
 ### Learning Materials
 * Ensemble Tutorial Slideshow - [Slides](https://docs.google.com/presentation/d/1IkDqIzCpwrlzOgv6fo2WG6mZLnRbCvTnALuD-Tdk2FU/edit?usp=sharing) | [View as slideshow](https://docs.google.com/presentation/d/e/2PACX-1vTursiarbO7Y4BsfeYEOxhSqIrOUxigg_VoU4T10QmGbhjfzqhcnnSiOtCT1Yv-rHetO7qa42pP0T_J/pub?start=false&loop=false&delayms=3000&slide=id.g2b4fe5d936_0_1186)
