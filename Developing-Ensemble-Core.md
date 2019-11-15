@@ -1,6 +1,6 @@
 _Information for people interested in developing Ensemble "core", the standalone ensemble.js library that is included in any Ensemble project._ 
 
-The standalone version of `ensemble.js` (which can be found on the releases page) is compiled by merging all of the Javascript files listed in [`ensemble-config.js`](https://github.com/ensemble-engine/ensemble/blob/master/ensemble-config.js). 
+The standalone version of `ensemble.js` (which can be found on the [Releases](https://github.com/ensemble-engine/ensemble/releases) page) is compiled by merging all of the Javascript files listed in [`ensemble-config.js`](https://github.com/ensemble-engine/ensemble/blob/master/ensemble-config.js). 
 
 The component files include libraries like jQuery and Underscore, but, most importantly, the **core Ensemble files in the [`js/ensemble`](https://github.com/ensemble-engine/ensemble/tree/master/js/ensemble) subdirectory**. You will likely be editing files in that directory if you're developing Ensemble core. 
 
