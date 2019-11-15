@@ -18,4 +18,7 @@ It's a Javascript library and little language that you call within the main code
 * Vox Populi: The Ustradian Games
 * _Your project_
 
+### Academic publications about Ensemble
+* [The Ensemble Engine: Next-Generation Social Physics.](http://www.ben-samuel.com/wp-content/uploads/2015/09/FDG2015-The-Ensemble-Engine-Next-Generation-Social-Physics.pdf) Ben Samuel, Aaron A. Reed, Paul Maddaloni, Michael Mateas, Noah Wardrip-Fruin. FDG 2015.
+
 _This wiki is still under construction. Stay tuned for more!_
