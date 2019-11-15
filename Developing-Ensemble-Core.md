@@ -42,7 +42,7 @@ The basic structure will consist of these three function calls:
 
 We use the RequireJS plugin for Grunt to compile the standalone library. Grunt is a Javascript task runner for automating routine tasks. (We also use it to build the MacOS version of the tool.)
 
-If you're interested in modifying the build process, read the Getting Started pages of [Grunt](https://gruntjs.com/getting-started) and [NW.js](http://docs.nwjs.io/en/latest/For%20Users/Getting%20Started/) and the Ensemble Tool's [`Gruntfile.js`](https://github.com/ensemble-engine/ensemble/blob/master/Gruntfile.js). 
+If you're interested in modifying the build process, read the Getting Started pages of [Grunt](https://gruntjs.com/getting-started) and [NW.js](http://docs.nwjs.io/en/latest/For%20Users/Getting%20Started/) and the Ensemble Tool's [`Gruntfile.js`](https://github.com/ensemble-engine/ensemble/blob/master/Gruntfile.js). Be sure to update this document if any instructions change.
 
 #### 1. Install Node.js (first time machine setup only) 
 
