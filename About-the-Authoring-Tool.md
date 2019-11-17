@@ -4,7 +4,7 @@ The authoring tool is a macOS and Windows desktop application that allows you to
 
 The latest build can be found on the [releases](https://github.com/ensemble-engine/ensemble/releases) page.
 
-_Note: if you would like to contribute by compiling the tool to Linux, that would be awesome! The source is Javascript that is compiled to native macOS and Windows code (and packaged with Node.js and Google’s Chromium browser engine) via NW.js to form native desktop apps. We use Grunt, a Javascript task runner, to manage the build process. There's no reason for not targeting Linux, we just haven't gotten around to it. See issue [#81](https://github.com/ensemble-engine/ensemble/issues/81)._
+_Note: if you would like to contribute by compiling the tool to Linux, that would be awesome! There's no reason for not targeting Linux, we just haven't gotten around to it. See issue [#81](https://github.com/ensemble-engine/ensemble/issues/81) for more info._
 
 ### Have a text editor open too
 The tool currently supports volition rule, trigger rule, and schema editing and running, but does not yet support action, history, or character editing. You need to edit the raw JSON files for that. 
