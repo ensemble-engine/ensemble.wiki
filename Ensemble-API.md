@@ -7,8 +7,10 @@ This page is under construction. Stay tuned for full function definitions!
 ### `ensemble`
 This class is the top level interface into ensemble. By including ensemble.js in your project, and adding the event listener:
 
-```
-document.addEventListener('ensembleLoaded', function (e){}
+```js
+document.addEventListener('ensembleLoaded', function (e){
+  // YOUR CODE HERE
+});
 ```
 
 you should be given access to an `ensemble` singleton object, which you can then use to call all Ensemble methods.
@@ -30,8 +32,8 @@ Loads a JSON file containing one of the following aspects of your social world: 
 **Parameters:** filename - a String of the relative path to the data file  
 **Returns:** A JSON object containing the parsed contents of the given file  
 **Example:** 
-```
-var rawSchema = ensemble.loadFile(data/schema.json)
+```js
+var rawSchema = ensemble.loadFile("data/schema.json")
 ```  
 Assuming that, relative to the file this function is being called from, there is a `data` directory with the file `schema.json`, the schema will be loaded into Ensemble, and `rawSchema` will have the contents of the JSON file.
 
@@ -44,7 +46,7 @@ Takes a JSON object specifying a schema, and generates a set of factories with i
 **Parameters:** data - the JSON object to load, containing the social world's schema    
 **Returns:** An object with a property for each category name specified in the data file  
 **Example:** 
-```
+```js
 var rawSchema = ensemble.loadFile("data/schema.json");
 var schema = ensemble.loadSocialStructure(rawSchema);
 ```
