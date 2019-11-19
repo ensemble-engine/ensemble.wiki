@@ -27,15 +27,7 @@ The custom event, `ensembleLoaded`, is triggered at the end of `ensemble.js`, wh
 window.addEventListener('load', init);
 ``` 
 
-In the event listener you should call `ensemble.init()`, `ensemble.loadFile()`, and the appropriate other load functions for your schema, trigger rules, volition rules, characters, history, and actions, _before_ calling any other `ensemble` functions that depend on them. 
-
-### `ensemble.init()`
-
-Initializes Ensemble (by initializing the current time step). This should be the first thing called after Ensemble has loaded and before any other `ensemble` function calls.
-
-**Parameters:** None  
-**Returns:** A String success message, "Ok", upon initialization  
-**Example:** `var loadResult = ensemble.init(); // loadResult should be "Ok"`
+In the event listener you should call `ensemble.loadFile()`, and the appropriate other load functions for your schema, trigger rules, volition rules, characters, history, and actions, _before_ calling any other `ensemble` functions that depend on them. 
 
 ### `ensemble.loadFile(filename)`
 
