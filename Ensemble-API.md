@@ -31,7 +31,11 @@ In the event listener you should call `ensemble.loadFile()`, and the appropriate
 
 ### `ensemble.loadFile(filename)`
 
-Loads a JSON file containing one of the following aspects of your social world: volition rules, trigger rules, characters, schema, actions, and history. This function needs to be called once for each file. It returns a JSON object representing the parsed contents of the file referenced via the passed in filename.
+Loads a JSON file using an XMLHttpRequest, parses the JSON string into a JavaScript object, and returns that object. Does not do anything particularly Ensemble-specific.  
+
+If you're defining your social domain in separate files (`schema.json`, `actions.json`, etc), call `loadFile()` for each file. A full domain requires schema, actions, characters, history, volition rules, and trigger rules. You can name the files whatever you want as long as you keep track of the parsed output of `loadFile()` for each of those definitions, in order to pass them to the correct loading function (`loadSocialStructure(parsedSchemaJSON)`, `addActions(parsedActionsJSON)`, etc).
+
+Alternatively, you could store your definitions as JSON objects directly in your JavaScript, in which case you wouldn't need to call `loadFile()`. This may be preferable for deploying a game or other project that uses Ensemble, so you aren't making unnecessary HttpRequests. The authoring tool will not accept this as input however; it expects domain definition objects to exist in their own JSON files. 
 
 **Parameters:** filename - a String of the relative path to the data file  
 **Returns:** A JSON object containing the parsed contents of the given file  
@@ -40,8 +44,6 @@ Loads a JSON file containing one of the following aspects of your social world: 
 var rawSchema = ensemble.loadFile("data/schema.json")
 ```  
 Assuming that, relative to the file this function is being called from, there is a `data` directory with the file `schema.json`, the schema will be loaded into Ensemble, and `rawSchema` will have the contents of the JSON file.
-
-_TODO: Edit to make the difference between subsequent load and add functions more clear._
 
 ### `ensemble.loadSocialStructure(data)`
 
