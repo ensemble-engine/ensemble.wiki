@@ -5,17 +5,29 @@ This page is under construction. Stay tuned for full function definitions!
 # Loading and Initializing
 
 ### `ensemble`
-This class is the top level interface into ensemble. By including ensemble.js in your project, and adding the event listener:
+This class is the top level interface into ensemble. Include the `ensemble.js` library file in your project to gain access to the global `ensemble` singleton object, which is used to call all Ensemble methods.
+
+To ensure `ensemble` is fully loaded before you try to call its functions, add the following event listener to your Javascript code:
 
 ```js
 document.addEventListener('ensembleLoaded', function (e){
-  // YOUR CODE HERE
+  // Code to run when ensemble has finished loading
 });
 ```
 
-you should be given access to an `ensemble` singleton object, which you can then use to call all Ensemble methods.
+or 
 
-Inside of the `ensembleLoaded` event listener you will want to call `ensemble.init()` and `ensemble.loadFile()` for your schema, trigger rules, volition rules, characters, history, and actions.
+```js
+document.addEventListener('ensembleLoaded', init); // where `init()` is a function you've defined elsewhere
+```
+
+The custom event, `ensembleLoaded`, is triggered at the end of `ensemble.js`, when `ensemble` is fully loaded. If you don't put all your `ensemble` function calls in a callback like this, your page will sometimes load correctly and sometimes won't, throwing `Uncaught ReferenceError: ensemble is not defined`. You can alternatively use Window's built-in `load` event instead of `ensembleLoaded`:
+
+```js
+window.addEventListener('load', init);
+``` 
+
+In the event listener you should call `ensemble.init()`, `ensemble.loadFile()`, and the appropriate other load functions for your schema, trigger rules, volition rules, characters, history, and actions, _before_ calling any other `ensemble` functions that depend on them. 
 
 ### `ensemble.init()`
 
