@@ -22,11 +22,7 @@ document.addEventListener('ensembleLoaded', init);
 // where `init()` is a function you've defined elsewhere
 ```
 
-The custom event, `ensembleLoaded`, is triggered at the end of `ensemble.js`, when `ensemble` is fully loaded. If you don't put all your `ensemble` function calls in a callback like this, your page will sometimes load correctly and sometimes won't, throwing `Uncaught ReferenceError: ensemble is not defined`. You can alternatively use Window's built-in `load` event instead of `ensembleLoaded`:
-
-```js
-window.addEventListener('load', init);
-``` 
+The custom event, `ensembleLoaded`, is triggered at the end of `ensemble.js`, when `ensemble` is fully loaded. If you don't put all your `ensemble` function calls in a callback like this, your page will sometimes load correctly and sometimes won't, throwing `Uncaught ReferenceError: ensemble is not defined`. 
 
 In the event listener you should call `ensemble.loadFile()`, and the appropriate other load functions for your schema, trigger rules, volition rules, characters, history, and actions, _before_ calling any other `ensemble` functions that depend on them. 
 
