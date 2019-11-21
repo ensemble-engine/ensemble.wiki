@@ -48,9 +48,9 @@ Assuming that, relative to the file this function is being called from, there is
 
 ### `ensemble.loadSocialStructure(data)`
 
-Validates a given JSON object schema definition and restructures it slightly for internal ensemble.js use. This should be called before loading in any other aspects of Ensemble (history, rules, actions, etc), since their loading functions reference the internal data model created by `loadSocialStructure()`.
+Validates a given JSON string or object schema definition and restructures it slightly for internal ensemble.js use. This should be called before loading in any other aspects of Ensemble (history, rules, actions, etc), since their loading functions reference the internal data model created by `loadSocialStructure()`.
 
-**Parameters:** data - the JSON object to load, containing a schema definition    
+**Parameters:** data - the JSON object to load, containing a schema definition. Typically the result of a call to `loadFile()`.    
 **Returns:** A slightly restructured (and more redundant) schema definition object for faster internal `ensemble.js` lookup. Authors shouldn't ever need to use this representation directly.   
 **Example:** 
 ```js
@@ -59,6 +59,16 @@ ensemble.loadSocialStructure(rawSchema);
 ```
 
 ### `ensemble.addActions(data)`
+
+Takes a JSON string or object definition of one or more actions and stores it in the currently active action library. This effect is cumulative; calling this function on multiple objects will lead to the actions from both objects being stored in the action library.
+
+**Parameters:** data - the JSON object to load, containing a definition of one or more actions. Typically the result of a call to loadFile().    
+**Returns:** An array of every action currently stored in the action library   
+**Example:** 
+```js
+var rawActions = ensemble.loadFile("data/actions.json"); 
+ensemble.addActions(rawActions);
+```
 
 [Under construction]
 
