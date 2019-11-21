@@ -95,6 +95,18 @@ var rawActions = ensemble.loadFile("data/actions.json");
 ensemble.addActions(rawActions);
 ```
 
+### `ensemble.addHistory(data)`
+
+Takes a JSON string or object definition of history data, validates it, and uses it to initialize the social record. This function is cumulative; calling it on multiple history objects will lead to the predicates from both objects getting stored to the social record. If there are duplicate statements (the same schema type, for the same character(s), for the same timestep, but different values), the second history object will overwrite the value given by the first.
+
+**Parameters:** `data` - a history definition JSON object to load. Typically the result of a call to `loadFile()`. It should contain a top-level key, `history`, whose value is an array of timestep objects.   
+**Returns:** A JSON object of the history that was just loaded in. Authors generally don't need to use this return value. Use `dumpSocialRecord()`, `getSocialRecordCopyAtTimestep(timestep)`, or `getSocialRecordCopy()` instead.  
+**Example:** 
+```js
+var rawHistory = ensemble.loadFile("data/history.json"); 
+ensemble.addHistory(rawHistory);
+```
+
 [Under construction]
 
 ---
