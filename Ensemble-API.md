@@ -1,6 +1,6 @@
 **_A reference list of all public functions available from the `ensemble.js` library_**
 
-This page is under construction. Stay tuned for full function definitions!
+This page is under construction. Stay tuned for full function definitions! In the meantime refer to the comments above function definitions in the standalone `ensemble.js`. 
 
 # Loading and Initializing
 
