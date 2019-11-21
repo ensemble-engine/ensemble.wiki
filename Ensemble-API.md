@@ -34,7 +34,7 @@ If you're defining your social domain in separate files (`schema.json`, `actions
 
 Alternatively, you could store your definitions as JSON objects directly in your JavaScript, in which case you wouldn't need to call `loadFile()`. This may be preferable for deploying a game or other project that uses Ensemble, so you aren't making unnecessary HttpRequests. The authoring tool will not accept this as input however; it expects domain definition objects to exist in their own JSON files. 
 
-**Parameters:** `filename` - a String of the relative path to the data file  
+**Parameters:** `filename` - a string of the relative path to the data file  
 **Returns:** A JSON object containing the parsed contents of the given file  
 **Example:** 
 ```js
@@ -61,7 +61,7 @@ ensemble.loadSocialStructure(rawSchema);
 Takes a JSON string or object definition of characters and stores it for internal Ensemble use. Not cumulative. Doesn't do any validation (yet). 
 
 **Parameters:** `data` - a cast definition JSON object to load. Typically the result of a call to `loadFile()`. It should contain a top-level key, `cast`, whose value is a dictionary whose keys are character identifiers and whose values are objects with character metadata (such as the key, `name`).   
-**Returns:** An array of character names (as Strings). Authors generally don't need to use this return value. Use `getCharacters()` instead.     
+**Returns:** An array of character ID strings. Can store this or use `getCharacters()`.     
 **Example:** 
 ```js
 var rawCast = ensemble.loadFile("data/cast.json"); 
@@ -107,15 +107,44 @@ var rawHistory = ensemble.loadFile("data/history.json");
 ensemble.addHistory(rawHistory);
 ```
 
-[Under construction]
-
 ---
 
 # Running
 
+### `ensemble.calculateVolition(cast)`
+
+Calculates the volitions of each character in the given cast at the current timestep. Each character in the cast will form volitions for every character, including themselves, for each intent.
+
+Note: Might be renamed to `calculateVolitions()`, plural. See issue [#83](https://github.com/ensemble-engine/ensemble/issues/83). 
+
+**Parameters:** `cast` - an array of character ID strings, the cast of characters to calculate volition for and between 
+**Returns:** A calculated volition custom iterator object with functions `getFirst()`, `getNext()`, `getWeight()`, `dump()`, and `isAccepted()`. This object is passed to `getActions()` to calculate the actions characters want to perform given their volition scores. Call the `dump()` function of the returned calculated volition object for a dictionary containing the cast and their volitions in the form: 
+```js
+{
+  "Simon": {
+    "Monica": [
+      { "category": "network", "type": "buddy", "intentType": true, "weight": 20 },
+      { "category": "relationship", "type": "involved with", "intentType": true, "weight": 19 }
+    ]
+  },
+  "Monica": {
+    "Simon": [
+      { "category": "network", "type": "romance", "intentType": false, "weight": 12 }
+    ]
+  }
+}
+```
+Meaning Simon has 20 volition to increase their `buddy`-ness with Monica, and 19 volition to set their `involved with` relationship type to true, while Monica has 12 volition to _decrease_ their `romance` network with Simon. This is assuming the schema category `network` is scalar and `relationship` is boolean.
+   
+**Example:** 
+```js
+var cast = ensemble.getCharacters();
+var storedVolitions = ensemble.calculateVolition(cast); 
+console.log("Calculated volitions:", storedVolitions.dump());
+```
+
 [Under construction]
 
-- **calculateVolitions** - see what volitions a character has
 - **getActions** - see what actions a character wants to do
 - **set** - change social state
 - **get** - get social state
