@@ -18,7 +18,8 @@ document.addEventListener('ensembleLoaded', function (e){
 or 
 
 ```js
-document.addEventListener('ensembleLoaded', init); // where `init()` is a function you've defined elsewhere
+document.addEventListener('ensembleLoaded', init); 
+// where `init()` is a function you've defined elsewhere
 ```
 
 The custom event, `ensembleLoaded`, is triggered at the end of `ensemble.js`, when `ensemble` is fully loaded. If you don't put all your `ensemble` function calls in a callback like this, your page will sometimes load correctly and sometimes won't, throwing `Uncaught ReferenceError: ensemble is not defined`. You can alternatively use Window's built-in `load` event instead of `ensembleLoaded`:
@@ -47,14 +48,14 @@ Assuming that, relative to the file this function is being called from, there is
 
 ### `ensemble.loadSocialStructure(data)`
 
-Takes a JSON object specifying a schema, and generates a set of factories with interfaces into that specification, allowing other aspects of Ensemble (history, rules, actions, etc) to reference them. This should be called before loading in any other aspects of ensemble (history, rules, actions, etc).
+Validates a given JSON object schema definition and restructures it slightly for internal ensemble.js use. This should be called before loading in any other aspects of Ensemble (history, rules, actions, etc), since their loading functions reference the internal data model created by `loadSocialStructure()`.
 
-**Parameters:** data - the JSON object to load, containing the social world's schema    
-**Returns:** An object with a property for each category name specified in the data file  
+**Parameters:** data - the JSON object to load, containing a schema definition    
+**Returns:** A slightly restructured (and more redundant) schema definition object for faster internal `ensemble.js` lookup. Authors shouldn't ever need to use this representation directly.   
 **Example:** 
 ```js
 var rawSchema = ensemble.loadFile("data/schema.json");
-var schema = ensemble.loadSocialStructure(rawSchema);
+ensemble.loadSocialStructure(rawSchema);
 ```
 
 ### `ensemble.addActions(data)`
