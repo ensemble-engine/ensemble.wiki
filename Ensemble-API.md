@@ -34,7 +34,7 @@ If you're defining your social domain in separate files (`schema.json`, `actions
 
 Alternatively, you could store your definitions as JSON objects directly in your JavaScript, in which case you wouldn't need to call `loadFile()`. This may be preferable for deploying a game or other project that uses Ensemble, so you aren't making unnecessary HttpRequests. The authoring tool will not accept this as input however; it expects domain definition objects to exist in their own JSON files. 
 
-**Parameters:** filename - a String of the relative path to the data file  
+**Parameters:** `filename` - a String of the relative path to the data file  
 **Returns:** A JSON object containing the parsed contents of the given file  
 **Example:** 
 ```js
@@ -48,7 +48,7 @@ Assuming that, relative to the file this function is being called from, there is
 
 Validates a given JSON string or object schema definition and restructures it slightly for internal ensemble.js use. This should be called before loading in any other aspects of Ensemble (history, rules, actions, etc), since their loading functions reference the internal data model created by `loadSocialStructure()`. Not cumulative. 
 
-**Parameters:** data - a [schema definition](../Schema) JSON object to load. Typically the result of a call to `loadFile()`.    
+**Parameters:** `data` - a [schema definition](../Schema) JSON object to load. Typically the result of a call to `loadFile()`.    
 **Returns:** A slightly restructured (and more redundant) schema definition object for faster internal `ensemble.js` lookup. Authors generally don't need to use this return value. Use `getSocialStructure()` instead.   
 **Example:** 
 ```js
@@ -60,7 +60,7 @@ ensemble.loadSocialStructure(rawSchema);
 
 Takes a JSON string or object definition of characters and stores it for internal Ensemble use. Not cumulative. Doesn't do any validation (yet). 
 
-**Parameters:** data - a cast definition JSON object to load. Typically the result of a call to `loadFile()`. It should contain a top-level key, `cast`, whose value is a dictionary whose keys are character identifiers and values are objects with character metadata (such as the key, `name`).   
+**Parameters:** `data` - a cast definition JSON object to load. Typically the result of a call to `loadFile()`. It should contain a top-level key, `cast`, whose value is a dictionary whose keys are character identifiers and whose values are objects with character metadata (such as the key, `name`).   
 **Returns:** An array of character names (as Strings). Authors generally don't need to use this return value. Use `getCharacters()` instead.     
 **Example:** 
 ```js
@@ -68,12 +68,27 @@ var rawCast = ensemble.loadFile("data/cast.json");
 ensemble.addCharacters(rawCast);
 ```
 
+### `ensemble.addRules(data)`
+
+Takes a JSON string or object definition of either volition rules or trigger rules, validates it, and stores it for internal Ensemble use. You should expect to call this function at least twice: for volition rules and for trigger rules. This function is cumulative; calling it on multiple objects of the same type will lead to the rules from both objects being stored in the appropriate rules library.
+
+**Parameters:** `data` - a volition rules or trigger rules definition JSON object to load. Typically the result of a call to `loadFile()`. It should define top level keys `fileName`, `type`, and `rules`, where `type` is either `"volition"` or `"trigger"`.   
+**Returns:** An array of unique ID strings for each rule added, in the form `type_num` (i.e. `["triggerRules_1", ..]`) Authors generally don't need to use this return value. Use `getRules(type)` instead.     
+**Example:** 
+```js
+var rawTriggerRules = ensemble.loadFile("data/triggerRules.json");
+ensemble.addRules(rawTriggerRules);
+
+var rawVolitionRules = ensemble.loadFile("data/volitionRules.json"); 
+ensemble.addRules(rawVolitionRules);
+```
+
 ### `ensemble.addActions(data)`
 
 Takes a JSON string or object definition of one or more valid actions and stores it in the currently active action library. This effect is cumulative; calling this function on multiple objects will lead to the actions from both objects being stored in the action library. There is currently no real validation of the actions at this step, though there should be (see issue [#79](https://github.com/ensemble-engine/ensemble/issues/79)).
 
-**Parameters:** data - an actions definition JSON object to load. Typically the result of a call to `loadFile()`.    
-**Returns:** An array of every action currently stored in the action library. Authors generally don't need to use this return value. Use `getAllActions()` instead.
+**Parameters:** `data` - an actions definition JSON object to load. Typically the result of a call to `loadFile()`.    
+**Returns:** An array of every action currently stored in the action library. Authors generally don't need to use this return value. Use `getAllActions()` instead.  
 **Example:** 
 ```js
 var rawActions = ensemble.loadFile("data/actions.json"); 
