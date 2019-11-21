@@ -42,24 +42,38 @@ var rawSchema = ensemble.loadFile("data/schema.json")
 ```  
 Assuming that, relative to the file this function is being called from, there is a `data` directory with the file `schema.json`, the schema will be loaded into Ensemble, and `rawSchema` will have the contents of the JSON file.
 
+[TODO: For each of the below loading functions, add a link to the appropriate JSON definition documentation]
+
 ### `ensemble.loadSocialStructure(data)`
 
-Validates a given JSON string or object schema definition and restructures it slightly for internal ensemble.js use. This should be called before loading in any other aspects of Ensemble (history, rules, actions, etc), since their loading functions reference the internal data model created by `loadSocialStructure()`.
+Validates a given JSON string or object schema definition and restructures it slightly for internal ensemble.js use. This should be called before loading in any other aspects of Ensemble (history, rules, actions, etc), since their loading functions reference the internal data model created by `loadSocialStructure()`. Not cumulative. 
 
-**Parameters:** data - the JSON object to load, containing a schema definition. Typically the result of a call to `loadFile()`.    
-**Returns:** A slightly restructured (and more redundant) schema definition object for faster internal `ensemble.js` lookup. Authors shouldn't ever need to use this representation directly.   
+**Parameters:** data - a [schema definition](../Schema) JSON object to load. Typically the result of a call to `loadFile()`.    
+**Returns:** A slightly restructured (and more redundant) schema definition object for faster internal `ensemble.js` lookup. Authors generally don't need to use this return value. Use `getSocialStructure()` instead.   
 **Example:** 
 ```js
 var rawSchema = ensemble.loadFile("data/schema.json");
 ensemble.loadSocialStructure(rawSchema);
 ```
 
+### `ensemble.addCharacters(data)`
+
+Takes a JSON string or object definition of characters and stores it for internal Ensemble use. Not cumulative. Doesn't do any validation (yet). 
+
+**Parameters:** data - a cast definition JSON object to load. Typically the result of a call to `loadFile()`. It should contain a top-level key, `cast`, whose value is a dictionary whose keys are character identifiers and values are objects with character metadata (such as the key, `name`).   
+**Returns:** An array of character names (as Strings). Authors generally don't need to use this return value. Use `getCharacters()` instead.     
+**Example:** 
+```js
+var rawCast = ensemble.loadFile("data/cast.json"); 
+ensemble.addCharacters(rawCast);
+```
+
 ### `ensemble.addActions(data)`
 
-Takes a JSON string or object definition of one or more actions and stores it in the currently active action library. This effect is cumulative; calling this function on multiple objects will lead to the actions from both objects being stored in the action library.
+Takes a JSON string or object definition of one or more valid actions and stores it in the currently active action library. This effect is cumulative; calling this function on multiple objects will lead to the actions from both objects being stored in the action library. There is currently no real validation of the actions at this step, though there should be (see issue [#79](https://github.com/ensemble-engine/ensemble/issues/79)).
 
-**Parameters:** data - the JSON object to load, containing a definition of one or more actions. Typically the result of a call to loadFile().    
-**Returns:** An array of every action currently stored in the action library   
+**Parameters:** data - an actions definition JSON object to load. Typically the result of a call to `loadFile()`.    
+**Returns:** An array of every action currently stored in the action library. Authors generally don't need to use this return value. Use `getAllActions()` instead.
 **Example:** 
 ```js
 var rawActions = ensemble.loadFile("data/actions.json"); 
