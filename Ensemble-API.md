@@ -117,7 +117,7 @@ Calculates the volitions of each character in the given cast at the current time
 
 Note: Might be renamed to `calculateVolitions()`, plural. See issue [#83](https://github.com/ensemble-engine/ensemble/issues/83). 
 
-**Parameters:** `cast` - an array of character ID strings, the cast of characters to calculate volition for and between 
+**Parameters:** `cast` - an array of character ID strings, the cast of characters to calculate volition for and between  
 **Returns:** A calculated volition custom iterator object with functions `getFirst()`, `getNext()`, `getWeight()`, `dump()`, and `isAccepted()`. This object is passed to `getActions()` to calculate the actions characters want to perform given their volition scores. Call the `dump()` function of the returned calculated volition object for a dictionary containing the cast and their volitions in the form: 
 ```js
 {
@@ -139,16 +139,36 @@ Meaning Simon has 20 volition to increase their `buddy`-ness with Monica, and 19
 **Example:** 
 ```js
 var cast = ensemble.getCharacters();
-var storedVolitions = ensemble.calculateVolition(cast); 
-console.log("Calculated volitions:", storedVolitions.dump());
+var calculatedVolitions = ensemble.calculateVolition(cast); 
+console.log("Calculated volitions:", calculatedVolitions.dump());
 ```
+
+### `ensemble.getActions(initiator, responder, calculatedVolitions, cast, numIntents, numActionsPerIntent, numActionsPerGroup)`
+
+### `ensemble.doAction(actionName, initiator, responder, calculatedVolitions)`
+
+### `ensemble.runTriggerRules(cast)`
+
+Apply rules that conditionally change social state
+
+### `ensemble.set(setPredicate)`
+
+Set a particular social fact in the social record
+
+### `ensemble.get(getPredicate)`
+
+Get a particular social state value
+
+### `ensemble.setupNextTimeStep(timestep)`
+
+Progress timestep
+
+### `ensemble.dumpSocialRecord()`
+
+Print all history to the console
+
+---
 
 [Under construction]
 
-- **getActions** - see what actions a character wants to do
-- **set** - change social state
-- **get** - get social state
-- **runTriggerRules** - apply rules that conditionally change social state
-- **dumpSocialRecord** - print all history to the console
-- **setNextTimeStep** - progress timestep
 
