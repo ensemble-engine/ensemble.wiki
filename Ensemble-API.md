@@ -7,13 +7,13 @@ This page is under construction. Stay tuned for full, up-to-date function defini
   * [`ensemble`](#ensemble)
   * [`loadFile (filename)`](#ensembleloadFilefilename)
   * [`loadSocialStructure (data)`](#ensembleloadSocialStructuredata)
-  * `addCharacters (data)`
-  * `addRules (data)` 
-  * `addActions (data)`
-  * `addHistory (data)`
+  * [`addCharacters (data)`](#ensembleaddCharactersdata)
+  * [`addRules (data)`](#ensembleaddRulesdata)
+  * [`addActions (data)`](#ensembleaddActionsdata)
+  * [`addHistory (data)`](#ensembleaddHistorydata)
 * Running
-  * `calculateVolition (cast)`
-  * `getAction (initiator, responder, calculatedVolitions, cast)`
+  * [`calculateVolition (cast)`](#ensemblecalculateVolitionscast)
+  * [`getAction (initiator, responder, calculatedVolitions, cast)`](#ensemblegetActioninitiatorrespondercalculatedVolitionscast)
 
 ---
 
