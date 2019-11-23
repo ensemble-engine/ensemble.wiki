@@ -113,9 +113,9 @@ ensemble.addHistory(rawHistory);
 
 ### `ensemble.calculateVolition(cast)`
 
-Calculates the volitions of each character in the given cast at the current timestep. Each character in the cast will form volitions for every character, including themselves, for each intent.
+Calculates the volition weights (or scores) for each character in the given cast at the current timestep. Each character in the cast will form volitions for every character, including themselves, for each intent. Weights are assigned to each of these volitions by running all active volition rules. If a rule's conditions are met for a particular binding of characters to roles in the rule, the numerical `weight`(s) defined in the rule's `effect` will be summed with all other contributing rule weights to produce a final score for all character pairs and all intents.
 
-Note: Might be renamed to `calculateVolitions()`, plural. See issue [#83](https://github.com/ensemble-engine/ensemble/issues/83). 
+Note: In the future, might be renamed to `calculateVolitions()`, plural, since it calculates _all_ the volitions. See issue [#83](https://github.com/ensemble-engine/ensemble/issues/83). 
 
 **Parameters:** `cast` - an array of character ID strings, the cast of characters to calculate volition for and between  
 **Returns:** A calculated volition custom iterator object with functions `getFirst()`, `getNext()`, `getWeight()`, `dump()`, and `isAccepted()`. This object is passed to `getActions()` to calculate the actions characters want to perform given their volition scores. Call the `dump()` function of the returned calculated volition object for a dictionary containing the cast and their volitions in the form: 
@@ -141,6 +141,58 @@ Meaning Simon has 20 volition to increase their `buddy`-ness with Monica, and 19
 var cast = ensemble.getCharacters();
 var calculatedVolitions = ensemble.calculateVolition(cast); 
 console.log("Calculated volitions:", calculatedVolitions.dump());
+```
+
+### `ensemble.getAction(initiator, responder, calculatedVolitions, cast)`
+
+Given a calculated volition object, returns the single 'best' (highest-weighted) action among all volitions from initiator to responder. Actions are scored by traversing the action graph starting at the root level nodes for each intent (beginning with the initial volition score for this intent, given by `calculateVolition()`), and stepping through child nodes, adding any weight assigned by action influence rules whose conditions are met as you go, for the final score assigned to the terminal nodes. If you haven't defined influence rules on actions, action scores will be equal to the original volition scores of the terminal action's ancestor intent-level nodes.
+
+**Parameters:**  
+- `initiator` - the string ID of the character initiating the action
+- `responder` - the string ID of the recipient of the action (can be the same as the `initiator` to retrieve self-directed actions, or actions that pertain to changing undirected schema types) 
+- `calculatedVolitions` - a calculated volition object, as returned by `calculateVolition()`
+- `cast` - an array of character ID strings, to be used for consideration in binding roles defined by the actions
+
+**Returns:**  A bound action object of the highest-scoring action for this particular initiator, responder, and cast. Or `undefined` if the initiator has no volitions or actions with a weight greater than or equal to 0 toward the responder. If there is one, the returned bound action object will take the form:
+
+```js
+{
+  name: "pushup",
+  displayName: "Do Pushups",
+  conditions: [],
+  influenceRules: [],
+  effects: [{…}, {…}],
+  fileName: "actions.json",
+  id: 11,
+  origin: undefined,
+
+  weight: 10,
+  salience: 10,
+  lineage: "RAISESTRENGTH-WORKOUT",
+  goodBindings: [{
+    initiator: "hero",
+    responder: "hero",
+    weight$$: 10
+  }]
+}
+```
+
+`name`, `displayName`, `conditions`, `influenceRules`, and `effects` are taken from the original JSON action definition. `fileName`, `id`, and `origin` are properties added by `ensemble.addActions()`. The last four properties listed above, `weight`, `salience`, `lineage`, and `goodBindings` are added during action calculation:
+
+- `weight` - the score calculated for this action from the given initiator to responder at the current timestep. This is 
+- `salience` - the sum of the weight and author-specified salience for this action. (This may eventually be calculated automatically based on the action's number of conditions. See issue [#92](https://github.com/ensemble-engine/ensemble/issues/92).) Salience is only relevant for domains with enough actions defined that many are possible for a given situation and you need a better way to choose among them than randomly. Most authors can safely ignore this. 
+- `lineage` - a string listing the names of ancestor action nodes of this terminal action node in the action graph in order from parent to child, etc, and separated by dashes. In this example, the top-level intent action node was "RAISESTRENGTH", which contained "WORKOUT" in its `leadsTo` array, which in turn contained "pushup" in its `leadsTo` array. This was the path taken by the action scoring which resulted in this terminal action getting the weight it did. 
+- `goodBindings` - an array of character binding objects. Each one maps characters from `cast` to roles defined in the action. Often, this won't be useful because it'll be a single binding object with "initiator" and "responder" character bindings, which you already know because you passed those as parameters. But if this is an action with roles besides "initiator" and "responder", this will be useful. For example, you could have defined an "onlooker" role by setting it to the `first` or `second` property of a condition, influence rule, or effect predicate of an action. 
+
+**Example:**  
+```js
+var cast = ensemble.getCharacters();
+var calculatedVolitions = ensemble.calculateVolition(cast); 
+var bestActionFromBobToJane = ensemble.getAction("bob", "jane", calculatedVolitions, cast);
+if (bestActionFromBobToJane)
+  console.log("Action Bob most wants to do to/with Jane:", bestActionFromBobToJane);
+else
+  console.log("Bob doesn't want to do anything with Jane");
 ```
 
 ### `ensemble.getActions(initiator, responder, calculatedVolitions, cast, numIntents, numActionsPerIntent, numActionsPerGroup)`
