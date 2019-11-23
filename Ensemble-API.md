@@ -12,7 +12,7 @@ This page is under construction. Stay tuned for full, up-to-date function defini
   * [`addActions (data)`](#ensembleaddActionsdata)
   * [`addHistory (data)`](#ensembleaddHistorydata)
 * Running
-  * [`calculateVolition (cast)`](#ensemblecalculateVolitionscast)
+  * [`calculateVolition (cast)`](#ensemblecalculateVolitioncast)
   * [`getAction (initiator, responder, calculatedVolitions, cast)`](#ensemblegetActioninitiatorrespondercalculatedVolitionscast)
 
 ---
