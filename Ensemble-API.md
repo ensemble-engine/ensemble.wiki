@@ -143,7 +143,7 @@ var calculatedVolitions = ensemble.calculateVolition(cast);
 console.log("Calculated volitions:", calculatedVolitions.dump());
 ```
 
-### `ensemble.getAction(initiator, responder, calculatedVolitions, cast)`
+### `ensemble.getAction (initiator, responder, calculatedVolitions, cast)`
 
 Given a calculated volition object, returns the single 'best' (highest-weighted) action among all volitions from initiator to responder. Actions are scored by traversing the action graph starting at the root level nodes for each intent (beginning with the initial volition score for this intent, given by `calculateVolition()`), and stepping through child nodes, adding any weight assigned by action influence rules whose conditions are met as you go, for the final score assigned to the terminal nodes. If you haven't defined influence rules on actions, action scores will be equal to the original volition scores of the terminal action's ancestor intent-level nodes.
 
@@ -179,7 +179,7 @@ Given a calculated volition object, returns the single 'best' (highest-weighted)
 
 `name`, `displayName`, `conditions`, `influenceRules`, and `effects` are taken from the original JSON action definition. `fileName`, `id`, and `origin` are properties added by `ensemble.addActions()`. The last four properties listed above, `weight`, `salience`, `lineage`, and `goodBindings` are added during action calculation:
 
-- `weight` - the score calculated for this action from the given initiator to responder at the current timestep. This is 
+- `weight` - the score calculated for this action from the given initiator to responder at the current timestep. (See explanation of this scoring above.) 
 - `salience` - the sum of the weight and author-specified salience for this action. (This may eventually be calculated automatically based on the action's number of conditions. See issue [#92](https://github.com/ensemble-engine/ensemble/issues/92).) Salience is only relevant for domains with enough actions defined that many are possible for a given situation and you need a better way to choose among them than randomly. Most authors can safely ignore this. 
 - `lineage` - a string listing the names of ancestor action nodes of this terminal action node in the action graph in order from parent to child, etc, and separated by dashes. In this example, the top-level intent action node was "RAISESTRENGTH", which contained "WORKOUT" in its `leadsTo` array, which in turn contained "pushup" in its `leadsTo` array. This was the path taken by the action scoring which resulted in this terminal action getting the weight it did. 
 - `goodBindings` - an array of character binding objects. Each one maps characters from `cast` to roles defined in the action. Often, this won't be useful because it'll be a single binding object with "initiator" and "responder" character bindings, which you already know because you passed those as parameters. But if this is an action with roles besides "initiator" and "responder", this will be useful. For example, you could have defined an "onlooker" role by setting it to the `first` or `second` property of a condition, influence rule, or effect predicate of an action. 
