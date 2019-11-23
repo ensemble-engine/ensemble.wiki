@@ -1,8 +1,8 @@
 **_A reference list of all public functions available from the `ensemble.js` library_**
 
-This page is under construction. Stay tuned for full, up-to-date function definitions! In the meantime refer to the comments above function definitions in the standalone [`ensemble.js`](https://github.com/ensemble-engine/ensemble/releases). They may be slightly out of date, incomplete, or incorrect, but better than nothing!
+This page is under construction. Stay tuned for full, up-to-date function definitions! In the meantime refer to the comments above function definitions in the standalone [`ensemble.js`](https://github.com/ensemble-engine/ensemble/releases). They may be slightly out of date, incomplete, or incorrect, but better than nothing! Also take a gander at the [sampleGame](https://github.com/ensemble-engine/ensemble/tree/master/sampleGame) for example function calls. 
 
-**Contents:** 
+### Contents
 * Loading and Initializing
   * [`ensemble`](#ensemble)
   * [`loadFile (filename)`](#ensembleloadFilefilename)
