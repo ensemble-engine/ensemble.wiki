@@ -1,6 +1,21 @@
 **_A reference list of all public functions available from the `ensemble.js` library_**
 
-This page is under construction. Stay tuned for full function definitions! In the meantime refer to the comments above function definitions in the standalone `ensemble.js`. 
+This page is under construction. Stay tuned for full, up-to-date function definitions! In the meantime refer to the comments above function definitions in the standalone [`ensemble.js`](https://github.com/ensemble-engine/ensemble/releases). They may be slightly out of date, incomplete, or incorrect, but better than nothing!
+
+**Contents:** 
+* Loading and Initializing
+  * [`ensemble`](#ensemble)
+  * [`loadFile (filename)`](#ensembleloadFilefilename)
+  * [`loadSocialStructure (data)`](#ensembleloadSocialStructuredata)
+  * `addCharacters (data)`
+  * `addRules (data)` 
+  * `addActions (data)`
+  * `addHistory (data)`
+* Running
+  * `calculateVolition (cast)`
+  * `getAction (initiator, responder, calculatedVolitions, cast)`
+
+---
 
 # Loading and Initializing
 
