@@ -5,7 +5,6 @@ This page is under construction. Stay tuned for full, up-to-date function defini
 ### Contents
 * Loading and Initializing
   * [`ensemble`](#ensemble)
-  * [`loadFile (filename)`](#ensembleloadFilefilename)
   * [`loadSocialStructure (data)`](#ensembleloadSocialStructuredata)
   * [`addCharacters (data)`](#ensembleaddCharactersdata)
   * [`addRules (data)`](#ensembleaddRulesdata)
@@ -22,24 +21,11 @@ This page is under construction. Stay tuned for full, up-to-date function defini
 ### `ensemble`
 This class is the top level interface into ensemble. Include the `ensemble.js` library file in your project to gain access to the global `ensemble` singleton object, which is used to call all Ensemble methods.
 
-To ensure `ensemble` is fully loaded before you try to call its functions, add the following event listener to your Javascript code:
-
-```js
-document.addEventListener('ensembleLoaded', function (e){
-  // Code to run when ensemble has finished loading
-});
+```html
+<script src="ensemble.js"></script>
 ```
 
-or 
-
-```js
-document.addEventListener('ensembleLoaded', init); 
-// where `init()` is a function you've defined elsewhere
-```
-
-The custom event, `ensembleLoaded`, is triggered at the end of `ensemble.js`, when `ensemble` is fully loaded. If you don't put all your `ensemble` function calls in a callback like this, your page will sometimes load correctly and sometimes won't, throwing `Uncaught ReferenceError: ensemble is not defined`. 
-
-In the event listener you should call `ensemble.loadFile()`, and the appropriate other load functions for your schema, trigger rules, volition rules, characters, history, and actions, _before_ calling any other `ensemble` functions that depend on them. 
+After you load `ensemble`, you should call `ensemble.loadFile()`, and the appropriate other load functions for your schema, trigger rules, volition rules, characters, history, and actions, _before_ calling any other `ensemble` functions that depend on them. 
 
 ### `ensemble.loadFile(filename)`
 
