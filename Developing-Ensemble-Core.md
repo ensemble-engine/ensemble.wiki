@@ -14,13 +14,13 @@ After you make any edits to `js/ensemble` files, test that you didn't break any 
 
 ## Running the Ensemble library unit tests
 
-To run the unit tests, start an HTTP server at the root of the repository and navigate to `localhost:YOUR_PORT/tests.html` in your web browser. For example, if you ran the following command to start a server:
+To run the unit tests, start an HTTP server at the root of the repository and navigate to `localhost:YOUR_PORT/tests/` in your web browser. For example, if you ran the following command to start a server:
 
 ```sh
 python -m SimpleHTTPServer 8080
 ```
 
-...then you could navigate to `localhost:8080/tests.html` to run the tests.
+...then you could navigate to `localhost:8080/tests/` to run the tests.
 
 If all is well, you should be presented with a screen full of green passing tests! If a test does not pass, a message explaining what the test was looking for (and the value it actually saw) will be printed in red. If the unit tests crashed before completion, a red message will appear at the bottom of the page informing you that a crash has occurred.
 
