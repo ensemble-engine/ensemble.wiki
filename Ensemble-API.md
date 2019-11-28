@@ -49,7 +49,7 @@ Assuming that, relative to the file this function is being called from, there is
 
 Validates a given JSON string or object schema definition and restructures it slightly for internal ensemble.js use. This should be called before loading in any other aspects of Ensemble (history, rules, actions, etc), since their loading functions reference the internal data model created by `loadSocialStructure()`. Not cumulative. 
 
-**Parameters:** `data` - a [schema definition](../Schema) JSON object to load. Typically the result of a call to `loadFile()`.    
+**Parameters:** `data` - a [schema definition](./Schema) JSON object to load. Typically the result of a call to `loadFile()`.    
 **Returns:** A slightly restructured (and more redundant) schema definition object for faster internal `ensemble.js` lookup. Authors generally don't need to use this return value. Use `getSocialStructure()` instead.   
 **Example:** 
 ```js
