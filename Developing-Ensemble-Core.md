@@ -1,10 +1,10 @@
 **_Information for people interested in developing Ensemble "core", the standalone ensemble.js library that is included in any Ensemble project._**
 
-The standalone version of `ensemble.js` (which can be found on the [Releases](https://github.com/ensemble-engine/ensemble/releases) page) is compiled by merging all of the Javascript files listed in [`ensemble-config.js`](https://github.com/ensemble-engine/ensemble/blob/master/ensemble-config.js). 
+The standalone version of `ensemble.js` (which can be found on the [Releases](https://github.com/ensemble-engine/ensemble/releases) page) is compiled by merging all of the JavaScript files listed in the [`build-library.js`](https://github.com/ensemble-engine/ensemble/blob/master/build-library.js) build script.
 
-The component files include libraries like jQuery and Underscore, but, most importantly, the **core Ensemble files in the [`js/ensemble`](https://github.com/ensemble-engine/ensemble/tree/master/js/ensemble) subdirectory**. You will likely be editing files in that directory if you're working on Ensemble core. 
+The component files include a few external libraries (primarily [Underscore](https://underscorejs.org/)), and, more importantly, the **core Ensemble files in the [`js/ensemble`](https://github.com/ensemble-engine/ensemble/tree/master/js/ensemble) subdirectory**. You will likely be editing files in that directory if you're working on Ensemble core. 
 
-—Though you could also edit or improve the build process (via the [`Gruntfile.js`](https://github.com/ensemble-engine/ensemble/blob/master/Gruntfile.js) and [`package.json`](https://github.com/ensemble-engine/ensemble/blob/master/package.json)), or remove or update dependencies (by editing both ensemble code and [`ensemble-config.js`](https://github.com/ensemble-engine/ensemble/blob/master/ensemble-config.js)). 
+—Though you could also edit or improve the build process (via the [`Gruntfile.js`](https://github.com/ensemble-engine/ensemble/blob/master/Gruntfile.js) and [`package.json`](https://github.com/ensemble-engine/ensemble/blob/master/package.json)), or remove or update dependencies (by editing both ensemble code and the [`build-library.js`](https://github.com/ensemble-engine/ensemble/blob/master/build-library.js) script).
 
 Browse the [open ensemble core issues](https://github.com/ensemble-engine/ensemble/labels/ensemble%20core) to find something to work on here.
 
@@ -28,7 +28,7 @@ If all is well, you should be presented with a screen full of green passing test
 
 ## Writing unit tests
 
-Open the appropriate file in the `js/tests` directory based on the module you are writing a test for. Find the function `runTests()` within it to see the types of things already being tested for. If you want to add an additional test to one of these existing areas, navigate to that function. Otherwise, make a new function (giving it an appropriately descriptive name for what it is testing), and call that new function within the `runRules()` function.
+Open the appropriate file in the `tests/js` directory based on the module you are writing a test for. Find the function `runTests()` within it to see the types of things already being tested for. If you want to add an additional test to one of these existing areas, navigate to that function. Otherwise, make a new function (giving it an appropriately descriptive name for what it is testing), and call that new function within the `runRules()` function.
 
 The basic structure will consist of these three function calls:
 
@@ -42,9 +42,9 @@ The basic structure will consist of these three function calls:
 
 ## Building ensemble.js from source
 
-We use the RequireJS plugin for Grunt to compile the standalone library. Grunt is a Javascript task runner for automating routine tasks. (We also use it to build the MacOS version of the tool.)
+We use [Grunt](https://gruntjs.com) to compile the standalone library. Grunt is a Javascript task runner for automating routine tasks. (We also use it to build the authoring tool.)
 
-If you're interested in modifying the build process, read the Getting Started pages of [Grunt](https://gruntjs.com/getting-started) and [NW.js](http://docs.nwjs.io/en/latest/For%20Users/Getting%20Started/) and the Ensemble Tool's [`Gruntfile.js`](https://github.com/ensemble-engine/ensemble/blob/master/Gruntfile.js). Be sure to update this document if any instructions change.
+If you're interested in modifying the build process, read the [Grunt Getting Started page](https://gruntjs.com/getting-started), the Ensemble [`Gruntfile.js`](https://github.com/ensemble-engine/ensemble/blob/master/Gruntfile.js), and the [`build-library.js`](https://github.com/ensemble-engine/ensemble/blob/master/build-library.js) script, which is invoked by the `grunt deploy` task to concatenate all the individual component files together. Be sure to update this document if any instructions change.
 
 #### 1. Install Node.js (first time machine setup only) 
 
@@ -93,4 +93,3 @@ grunt deploy
 ```
 
 This will generate a directory called `bin` with a standalone version of `ensemble.js` inside. You'll be able run `grunt deploy` from now on in this directory, without having to repeat any of the above steps. 
-
