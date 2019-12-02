@@ -2,15 +2,17 @@
 
 This page is under construction. Stay tuned for full, up-to-date function definitions! In the meantime refer to the comments above function definitions in the standalone [`ensemble.js`](https://github.com/ensemble-engine/ensemble/releases). They may be slightly out of date, incomplete, or incorrect, but better than nothing! Also take a gander at the [sampleGame](https://github.com/ensemble-engine/ensemble/tree/master/sampleGame) for example function calls. 
 
+Functions are listed roughly in the order you would usually call them in an interactive media project. The functions listed under the [Running](#running) category are typically called repeatedly in a core game loop. 
+
 ### Contents
-* Loading and Initializing
+* [Loading and Initializing](#loading-and-initializing)
   * [`ensemble`](#ensemble)
   * [`loadSocialStructure (data)`](#ensembleloadSocialStructuredata)
   * [`addCharacters (data)`](#ensembleaddCharactersdata)
   * [`addRules (data)`](#ensembleaddRulesdata)
   * [`addActions (data)`](#ensembleaddActionsdata)
   * [`addHistory (data)`](#ensembleaddHistorydata)
-* Running
+* [Running](#running)
   * [`calculateVolition (cast)`](#ensemblecalculateVolitioncast)
   * [`getAction (initiator, responder, calculatedVolitions, cast)`](#ensemblegetaction-initiator-responder-calculatedvolitions-cast)
 
