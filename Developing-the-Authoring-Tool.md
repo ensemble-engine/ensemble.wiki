@@ -4,11 +4,11 @@ The Ensemble Authoring Tool source is JavaScript that is compiled to native macO
 
 Browse the [open tool issues](https://github.com/ensemble-engine/ensemble/labels/ensemble%20tool) to find something to work on here. 
 
-The relevant source files are in the [`ensembletool`](https://github.com/ensemble-engine/ensemble/tree/master/ensembletool) subdirectory.
+The relevant source files are in the [`ensembletool/`](https://github.com/ensemble-engine/ensemble/tree/master/ensembletool) subdirectory.
 
 ## Testing
 
-After making changes to `ensembletool` code, you can test some functionality by running an HTTP server and navigating to `localhost:YOURPORT/ensembletool/ensembleconsole.html` in your browser. 
+After making changes to `ensembletool/` code, you can test some functionality by running an HTTP server and navigating to `localhost:YOURPORT/ensembletool/ensembleconsole.html` in your browser. 
 
 For example, if you ran the following command to start a server at the root of the repository:
 
@@ -19,7 +19,7 @@ python -m SimpleHTTPServer 8080
 
 You won't be able to load any new data files, because of file I/O security measures in browsers. You'll have to build the standalone desktop application to test with file I/O enabled. 
 
-The test console does load a default domain though. The files used are specified in the [`ensembletool/defaultdata` directory](https://github.com/ensemble-engine/ensemble/tree/master/ensembletool/defaultdata). If you wanted to test with a different default domain, you could edit these files to replace their contents with your own test data. If you do this, be sure to keep the same filenames, as these specific filenames are currently [hardcoded in `ensembletool/ensembleconsole.js`](https://github.com/ensemble-engine/ensemble/blob/master/ensembletool/ensembleconsole.js#L301-L306), and any other files in the `defaultdata` directory will be ignored.
+The test console does load a default domain though. The files used are specified in the [`ensembletool/defaultdata/` directory](https://github.com/ensemble-engine/ensemble/tree/master/ensembletool/defaultdata). If you wanted to test with a different default domain, you could edit these files to replace their contents with your own test data. If you do this, be sure to keep the same filenames, as these specific filenames are currently [hardcoded in `ensembletool/ensembleconsole.js`](https://github.com/ensemble-engine/ensemble/blob/master/ensembletool/ensembleconsole.js#L301-L306), and any other files in the `defaultdata/` directory will be ignored.
 
 ---
 
@@ -69,6 +69,6 @@ And finally, run the following to build the authoring tool!
 
 	grunt build
 
-This will generate a directory called `build` with executable 32 and 64-bit macOS, Windows and Linux app files. 
+This will generate a directory called `build/` with executable 32 and 64-bit macOS, Windows and Linux app files. 
 
 You'll be able run `grunt build` from now on in this directory, without having to repeat any of the above steps.
