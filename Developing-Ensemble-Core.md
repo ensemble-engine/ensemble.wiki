@@ -2,13 +2,13 @@
 
 The standalone version of `ensemble.js` (which can be found on the [Releases](https://github.com/ensemble-engine/ensemble/releases) page) is compiled by merging all of the JavaScript files listed in the [`build-library.js`](https://github.com/ensemble-engine/ensemble/blob/master/build-library.js) build script.
 
-The component files include a few external libraries (primarily [Underscore](https://underscorejs.org/)), and, more importantly, the **core Ensemble files in the [`js/ensemble`](https://github.com/ensemble-engine/ensemble/tree/master/js/ensemble) subdirectory**. You will likely be editing files in that directory if you're working on Ensemble core. 
+The component files include a few external libraries (primarily [Underscore](https://underscorejs.org/)), and, more importantly, the **core Ensemble files in the [`ensemble/`](https://github.com/ensemble-engine/ensemble/tree/master/ensemble) subdirectory**. You will likely be editing files in that directory if you're working on Ensemble core. 
 
 —Though you could also edit or improve the build process (via the [`Gruntfile.js`](https://github.com/ensemble-engine/ensemble/blob/master/Gruntfile.js) and [`package.json`](https://github.com/ensemble-engine/ensemble/blob/master/package.json)), or remove or update dependencies (by editing both ensemble code and the [`build-library.js`](https://github.com/ensemble-engine/ensemble/blob/master/build-library.js) script).
 
 Browse the [open ensemble core issues](https://github.com/ensemble-engine/ensemble/labels/ensemble%20core) to find something to work on here.
 
-After you make any edits to `js/ensemble` files, test that you didn't break any unit tests (see instructions below). If you're ready to distribute it as a standalone file, compile it with `grunt deploy` (see first time setup instructions below). Note, we've explicitly prevented committing the compiled `ensemble.js` via `.gitignore`. It should instead be distributed on the [Releases](https://github.com/ensemble-engine/ensemble/releases) page.
+After you make any edits to `ensemble/` files, test that you didn't break any unit tests (see instructions below). If you're ready to distribute it as a standalone file, compile it with `grunt deploy` (see first time setup instructions below). Note, we've explicitly prevented committing the compiled `ensemble.js` via `.gitignore`. It should instead be distributed on the [Releases](https://github.com/ensemble-engine/ensemble/releases) page.
 
 ***
 
@@ -92,4 +92,4 @@ And finally, run the following to build the standalone `ensemble.js` file!
 grunt deploy
 ```
 
-This will generate a directory called `bin` with a standalone version of `ensemble.js` inside. You'll be able run `grunt deploy` from now on in this directory, without having to repeat any of the above steps. 
+This will generate a directory called `build/` with a standalone version of `ensemble.js` inside. You'll be able run `grunt deploy` from now on in this directory, without having to repeat any of the above steps. 
