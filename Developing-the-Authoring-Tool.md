@@ -1,6 +1,6 @@
 **_Information for people interested in developing the Ensemble Authoring Tool, the desktop app used for prototyping and developing new Ensemble domains._**
 
-The Ensemble Authoring Tool source is JavaScript that is compiled to native macOS and Windows code (and packaged with Node.js and Google’s Chromium browser engine) via [Electron](https://electronjs.org/) to form native desktop apps that can, for example, read and edit files on a user's filesystem—this is the main reason the Ensemble Tool isn't just a web app. We use [Grunt](https://gruntjs.com/getting-started), a JavaScript task runner, to automate the build process.
+The Ensemble Authoring Tool source is JavaScript that is packaged with Node.js and Google’s Chromium browser engine via [Electron](https://electronjs.org/) to form native desktop apps that can, for example, read and edit files on a user's filesystem—this is the main reason the Ensemble Tool isn't just a web app. We use [Grunt](https://gruntjs.com/getting-started), a JavaScript task runner, to automate the build process.
 
 Browse the [open tool issues](https://github.com/ensemble-engine/ensemble/labels/ensemble%20tool) to find something to work on here. 
 
@@ -8,18 +8,18 @@ The relevant source files are in the [`ensembletool/`](https://github.com/ensemb
 
 ## Testing
 
-After making changes to `ensembletool/` code, you can test some functionality by running an HTTP server and navigating to `localhost:YOURPORT/ensembletool/ensembleconsole.html` in your browser. 
+After making changes to `ensembletool/` code, you can test some functionality by running an HTTP server and navigating to `localhost:YOURPORT/ensembletool/` in your browser. 
 
 For example, if you ran the following command to start a server at the root of the repository:
 
 ```
 python -m SimpleHTTPServer 8080
 ```
-...then you could navigate to `localhost:8080/ensembletool/ensembleconsole.html` to interact with the tool. 
+...then you could navigate to `localhost:8080/ensembletool/` to interact with the tool. 
 
 You won't be able to load any new data files, because of file I/O security measures in browsers. You'll have to build the standalone desktop application to test with file I/O enabled. 
 
-The test console does load a default domain though. The files used are specified in the [`ensembletool/defaultdata/` directory](https://github.com/ensemble-engine/ensemble/tree/master/ensembletool/defaultdata). If you wanted to test with a different default domain, you could edit these files to replace their contents with your own test data. If you do this, be sure to keep the same filenames, as these specific filenames are currently [hardcoded in `ensembletool/ensembleconsole.js`](https://github.com/ensemble-engine/ensemble/blob/master/ensembletool/ensembleconsole.js#L301-L306), and any other files in the `defaultdata/` directory will be ignored.
+The test console does load a default domain though. The files used are specified in the [`ensembletool/defaultdata/`](https://github.com/ensemble-engine/ensemble/tree/master/ensembletool/defaultdata) directory. If you wanted to test with a different default domain, you could edit these files to replace their contents with your own test data. If you do this, be sure to keep the same filenames, as these specific filenames are currently [hardcoded in `ensembletool/js/ensembleconsole.js`](https://github.com/ensemble-engine/ensemble/blob/master/ensembletool/js/ensembleconsole.js#L301-L306), and any other files in the `defaultdata/` directory will be ignored.
 
 ---
 
