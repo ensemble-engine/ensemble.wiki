@@ -15,6 +15,7 @@ Functions are listed roughly in the order you would usually call them in an inte
 * [Running](#running)
   * [`calculateVolition (cast)`](#ensemblecalculateVolitioncast)
   * [`getAction (initiator, responder, calculatedVolitions, cast)`](#ensemblegetaction-initiator-responder-calculatedvolitions-cast)
+  * [`doAction (boundAction)`](#ensembledoactionboundaction)
 
 ---
 
@@ -200,7 +201,9 @@ else
 
 ### `ensemble.getActions(initiator, responder, calculatedVolitions, cast, numIntents, numActionsPerIntent, numActionsPerGroup)`
 
-### `ensemble.doAction(actionName, initiator, responder, calculatedVolitions)`
+### `ensemble.doAction(boundAction)`
+
+Given a bound action object, like those returned by `ensemble.getAction()`, performs the action by executing all of its effects.
 
 ### `ensemble.runTriggerRules(cast)`
 
