@@ -10,6 +10,8 @@ Browse the [open ensemble core issues](https://github.com/ensemble-engine/ensemb
 
 After you make any edits to `ensemble/` files, test that you didn't break any unit tests (see instructions below). If you're ready to distribute it as a standalone file, compile it with `grunt deploy` (see first time setup instructions below). Note, we've explicitly prevented committing the compiled `ensemble.js` via `.gitignore`. It should instead be distributed on the [Releases](https://github.com/ensemble-engine/ensemble/releases) page.
 
+Note these instructions haven't been tested with Windows or Linux development environments. They likely won't work perfectly if you aren't developing on macOS.
+
 ***
 
 ## Running the Ensemble library unit tests
