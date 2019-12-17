@@ -165,12 +165,14 @@ Given a calculated volition object, returns the single 'best' (highest-weighted)
   displayName: "Do Pushups",
   conditions: [],
   influenceRules: [],
-  effects: [{…}, {…}],
   fileName: "actions.json",
   id: 11,
   origin: undefined,
-
   weight: 10,
+  effects: [
+    { category: "attribute", type: "strength", first: "rival", operator: "+", value: 10, second: undefined },
+    { category: "socialRecordLabelUndirected", type: "self-involved", first: "rival", value: true, second: undefined }
+  ],
   salience: 10,
   lineage: "RAISESTRENGTH-WORKOUT",
   goodBindings: [{
@@ -181,9 +183,10 @@ Given a calculated volition object, returns the single 'best' (highest-weighted)
 }
 ```
 
-`name`, `displayName`, `conditions`, `influenceRules`, and `effects` are taken from the original JSON action definition. `fileName`, `id`, and `origin` are properties added by `ensemble.addActions()`. The last four properties listed above, `weight`, `salience`, `lineage`, and `goodBindings` are added during action calculation:
+`name`, `displayName`, `conditions`, `influenceRules`, and  are taken from the original JSON action definition. `fileName`, `id`, and `origin` are properties added by `ensemble.addActions()`. The last five properties listed above, `weight`, `effects`, `salience`, `lineage`, and `goodBindings` are added during action calculation:
 
 - `weight` - the score calculated for this action from the given initiator to responder at the current timestep. (See explanation of this scoring above.) 
+- `effects` - an array of bound effects statements. Nearly identical to the author-defined effects statements for this action definition (from the author-given `actions.json`), but instead of abstract roles in the `first` and `second` properties (e.g., `"initiator"` and `"responder"`), the roles have assigned character IDs. Alternate bindings may be found in `goodBindings`. 
 - `salience` - the sum of the weight and author-specified salience for this action. (This may eventually be calculated automatically based on the action's number of conditions. See issue [#92](https://github.com/ensemble-engine/ensemble/issues/92).) Salience is only relevant for domains with enough actions defined that many are possible for a given situation and you need a better way to choose among them than randomly. Most authors can safely ignore this. 
 - `lineage` - a string listing the names of ancestor action nodes of this terminal action node in the action graph in order from parent to child, etc, and separated by dashes. In this example, the top-level intent action node was "RAISESTRENGTH", which contained "WORKOUT" in its `leadsTo` array, which in turn contained "pushup" in its `leadsTo` array. This was the path taken by the action scoring which resulted in this terminal action getting the weight it did. 
 - `goodBindings` - an array of character binding objects. Each one maps characters from `cast` to roles defined in the action. Often, this won't be useful because it'll be a single binding object with "initiator" and "responder" character bindings, which you already know because you passed those as parameters. But if this is an action with roles besides "initiator" and "responder", this will be useful. For example, you could have defined an "onlooker" role by setting it to the `first` or `second` property of a condition, influence rule, or effect predicate of an action. 
