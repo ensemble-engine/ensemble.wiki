@@ -6,6 +6,8 @@ Browse the [open tool issues](https://github.com/ensemble-engine/ensemble/labels
 
 The relevant source files are in the [`ensembletool/`](https://github.com/ensemble-engine/ensemble/tree/master/ensembletool) subdirectory.
 
+Note these instructions haven't been tested with Windows or Linux development environments. They likely won't work perfectly if you aren't developing on macOS.
+
 ## Testing
 
 After making changes to `ensembletool/` code, you can test some functionality by running an HTTP server and navigating to `localhost:YOURPORT/ensembletool/` in your browser. 
