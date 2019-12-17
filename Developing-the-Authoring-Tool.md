@@ -29,7 +29,7 @@ As mentioned above, we use Grunt and Electron to build the tool. You should be a
 
 If you're interested in modifying the build process, read the [Grunt Getting Started page](https://gruntjs.com/getting-started), the [electron-packager docs](https://github.com/electron/electron-packager), and the Ensemble Tool's [`Gruntfile.js`](https://github.com/ensemble-engine/ensemble/blob/master/Gruntfile.js). Be sure to update this document if any instructions change.
 
-Building the Ensemble Authoring Tool requires Node.js, NPM, and Grunt. You also need the Java Development Kit (JDK) to generate documentation via jsdoc, but that isn't strictly necessary.
+Building the Ensemble Authoring Tool requires Node.js, NPM, Grunt, and Wine (to make a Windows executable from a Mac). You also need the Java Development Kit (JDK) to generate documentation via jsdoc, but that isn't strictly necessary.
 
 #### 1. Install Node.js (first time machine setup only)
 
@@ -63,12 +63,40 @@ Then, install the project dependencies listed in `package.json` with:
 
 See a list of your newly installed packages with `npm list --depth=0`.  
 
+#### 2.5 Install Wine (If you're building for Windows on a Mac)
+
+Uninstall any version of Wine you've already got installed
+```
+brew cask uninstall wine-stable
+brew uninstall wine
+```
+Ensure you don't have any version of `/usr/local/bin/wine` or `/usr/local/bin/wine64` installed
+
+Wine requires XQuartz. Install it:
+```
+brew cask install xquartz
+```
+
+Install a version of Wine that supports x64
+```
+brew install homebrew/cask/wine-stable
+```
+
+Clean out any lingering Wine config files you might have in your homedir
+```
+rm -r ~/.wine
+```
+
+(When you run the build process, it's ok to say "cancel" to all the Wine prompts about installing Mono, Gecko, etc.)
+
 #### 3. Build
 
 And finally, run the following to build the authoring tool! 
 
 	grunt build
 
-This will generate a directory called `build/` with executable 32 and 64-bit macOS, Windows and Linux app files. 
+This will generate a directory called `build/` with executable 32 and 64-bit macOS ("darwin"), Windows*, and Linux app files. 
 
 You'll be able run `grunt build` from now on in this directory, without having to repeat any of the above steps.
+
+\*The Windows app will not be generated if you're on a Mac and don't have Wine installed.
