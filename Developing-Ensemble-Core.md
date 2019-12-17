@@ -14,7 +14,7 @@ After you make any edits to `ensemble/` files, test that you didn't break any un
 
 ## Running the Ensemble library unit tests
 
-To run the unit tests, start an HTTP server at the root of the repository and navigate to `localhost:YOUR_PORT/tests/` in your web browser. For example, if you ran the following command to start a server:
+To run the unit tests, you'll need to compile the library with `grunt deploy` (see [building ensemble.js](#building-ensemblejs-from-source) section below). Then start an HTTP server at the root of the repository and navigate to `localhost:YOUR_PORT/tests/` in your web browser. For example, if you ran the following command to start a server:
 
 ```sh
 python -m SimpleHTTPServer 8080
